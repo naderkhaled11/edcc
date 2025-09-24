@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            box-sizing: border-box;
+            border: 1px solid #e6e9ed;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #1a253c;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        #search-btn {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        #search-btn:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 30px;
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            word-wrap: break-word;
+            display: none; /* Hidden by default */
+        }
+        #result p {
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+        #result-path {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        #copy-btn {
+            margin-top: 10px;
+            background: none;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #copy-btn:hover {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <h1>File Search</h1>
+        <div class="input-group">
+            <label for="rig-input">Rig Number</label>
+            <input type="text" id="rig-input" placeholder="e.g., 8">
+        </div>
+        <div class="input-group">
+            <label for="cd-input">C/D Number</label>
+            <input type="text" id="cd-input" placeholder="e.g., 1231">
+        </div>
+        <button id="search-btn">Search</button>
+        <div id="result">
+            <p>File path generated. Copy and paste it into your File Explorer:</p>
+            <span id="result-path"></span>
+            <button id="copy-btn">Copy Path</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const rig = document.getElementById('rig-input').value.trim();
+            const cd = document.getElementById('cd-input').value.trim();
+
+            if (rig && cd) {
+                // Assuming the file is a PDF. Change '.pdf' if it's another type like '.xlsx'
+                const filePath = `J:\\Logistics\\Logistics Scan\\Land Rigs\\Rig ${rig}\\${cd}.pdf`;
+                
+                const resultDiv = document.getElementById('result');
+                const pathSpan = document.getElementById('result-path');
+                
+                pathSpan.textContent = filePath;
+                resultDiv.style.display = 'block';
+            } else {
+                alert('Please enter both Rig and C/D numbers.');
+            }
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const path = document.getElementById('result-path').textContent;
+            navigator.clipboard.writeText(path).then(() => {
+                alert('Path copied to clipboard!');
+            }, (err) => {
+                alert('Failed to copy path.');
+                console.error('Could not copy text: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
